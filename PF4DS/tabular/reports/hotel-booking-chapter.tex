@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\usepackage{graphicx,float,booktabs}
+\usepackage{array,tabularx,longtable,enumitem,xurl,caption,hyperref,amsmath}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=red,hypertexnames=false}
+\graphicspath{{../../../../reports/hcmut-report/}}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{1.25cm}
+\setlength{\emergencystretch}{5em}
+\captionsetup{font=small,labelfont=bf}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\newcommand{\reportfigure}[3]{%
+  \begin{figure}[H]\centering
+    \includegraphics[width=0.94\linewidth,height=0.31\textheight,keepaspectratio]{graphics/#1}
+    \caption{#2}\label{#3}
+  \end{figure}%
+}
+\newcommand{\reportfigurepage}[3]{%
+  \begin{figure}[H]\centering
+    \includegraphics[width=0.98\linewidth,height=0.76\textheight,keepaspectratio]{graphics/#1}
+    \caption{#2}\label{#3}
+  \end{figure}%
+}
+\newcommand{\reportfigurehalf}[3]{%
+  \begin{minipage}[t]{0.48\linewidth}\centering
+    \includegraphics[width=0.98\linewidth,height=0.19\textheight,keepaspectratio]{graphics/#1}
+    \captionsetup{hypcap=false}\captionof{figure}{#2}\label{#3}
+  \end{minipage}%
+}
+\newcommand{\reportfigurepair}[6]{%
+  \noindent\reportfigurehalf{#1}{#2}{#3}\hfill\reportfigurehalf{#4}{#5}{#6}\par\medskip
+}
+\newcommand{\exampleimage}[1]{%
+  \begin{minipage}[t]{2.55cm}\centering
+    \includegraphics[width=2.42cm,height=1.82cm,keepaspectratio]{graphics/#1.jpg}\\[-2pt]
+    {\tiny\ttfamily\detokenize{#1}}
+  \end{minipage}%
+}
+\newcommand{\exampleclassrow}[6]{%
+  \par\vspace{0.2em}\noindent{\small\bfseries #1}\par\vspace{0.1em}
+  \noindent\makebox[\linewidth][c]{\exampleimage{#2}\hspace{0.12cm}\exampleimage{#3}\hspace{0.12cm}\exampleimage{#4}\hspace{0.12cm}\exampleimage{#5}\hspace{0.12cm}\exampleimage{#6}}\par\vspace{0.25em}
+}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Hotel Booking Cancellation Report}\par\medskip{\large Luu Chi Cuong (2670811) -- PF4DS}\par{\small November 2026}\end{center}\medskip
+\input{../../../../reports/hcmut-report/chapter1_hotel.tex}
+\end{document}
